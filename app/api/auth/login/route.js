@@ -1,30 +1,24 @@
-import fs from 'fs';
-import path from 'path';
 import { NextResponse } from 'next/server';
-
-const usersFilePath = path.join(process.cwd(), 'data', 'users.json');
+import clientPromise from '../../../lib/mongodb';
 
 export async function POST(request) {
   try {
     const { email, password } = await request.json();
-    
-    if (!fs.existsSync(usersFilePath)) {
-      return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
-    }
-    
-    const fileContents = fs.readFileSync(usersFilePath, 'utf8');
-    const users = JSON.parse(fileContents);
-    
-    const user = users.find(u => u.email === email && u.password === password);
-    
+
+    const client = await clientPromise;
+    const db = client.db('holymoly');
+    const users = db.collection('users');
+
+    const user = await users.findOne({ email, password });
+
     if (!user) {
       return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
     }
-    
-    // Don't send password back
-    const { password: _, ...userWithoutPassword } = user;
+
+    const { password: _, _id, ...userWithoutPassword } = user;
     return NextResponse.json(userWithoutPassword, { status: 200 });
   } catch (error) {
+    console.error('Login error:', error);
     return NextResponse.json({ error: 'Failed to login' }, { status: 500 });
   }
 }

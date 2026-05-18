@@ -1,16 +1,16 @@
-import fs from 'fs';
-import path from 'path';
 import { NextResponse } from 'next/server';
-
-const dataFilePath = path.join(process.cwd(), 'data', 'products.json');
+import clientPromise from '../../../lib/mongodb';
 
 export async function GET() {
   try {
-    if (!fs.existsSync(dataFilePath)) return NextResponse.json([]);
-    const fileContents = fs.readFileSync(dataFilePath, 'utf8');
-    const products = JSON.parse(fileContents);
-    return NextResponse.json(products);
+    const client = await clientPromise;
+    const db = client.db('holymoly');
+    const products = await db.collection('products').find({}).toArray();
+    // Remove MongoDB _id for cleaner response
+    const cleaned = products.map(({ _id, ...rest }) => rest);
+    return NextResponse.json(cleaned);
   } catch (error) {
+    console.error('Get products error:', error);
     return NextResponse.json({ error: 'Failed to read products' }, { status: 500 });
   }
 }
@@ -18,17 +18,16 @@ export async function GET() {
 export async function POST(request) {
   try {
     const newProduct = await request.json();
-    let products = [];
-    if (fs.existsSync(dataFilePath)) {
-      products = JSON.parse(fs.readFileSync(dataFilePath, 'utf8'));
-    }
-    
     newProduct.id = Date.now();
-    products.push(newProduct);
-    
-    fs.writeFileSync(dataFilePath, JSON.stringify(products, null, 2));
-    return NextResponse.json(newProduct, { status: 201 });
+
+    const client = await clientPromise;
+    const db = client.db('holymoly');
+    await db.collection('products').insertOne(newProduct);
+
+    const { _id, ...productWithoutId } = newProduct;
+    return NextResponse.json(productWithoutId, { status: 201 });
   } catch (error) {
+    console.error('Add product error:', error);
     return NextResponse.json({ error: 'Failed to add product' }, { status: 500 });
   }
 }
@@ -37,17 +36,16 @@ export async function DELETE(request) {
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');
-    
+
     if (!id) return NextResponse.json({ error: 'Product ID is required' }, { status: 400 });
 
-    if (!fs.existsSync(dataFilePath)) return NextResponse.json({ error: 'File not found' }, { status: 404 });
-    
-    let products = JSON.parse(fs.readFileSync(dataFilePath, 'utf8'));
-    products = products.filter(p => p.id.toString() !== id);
-    
-    fs.writeFileSync(dataFilePath, JSON.stringify(products, null, 2));
+    const client = await clientPromise;
+    const db = client.db('holymoly');
+    await db.collection('products').deleteOne({ id: parseInt(id) });
+
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (error) {
+    console.error('Delete product error:', error);
     return NextResponse.json({ error: 'Failed to delete product' }, { status: 500 });
   }
 }

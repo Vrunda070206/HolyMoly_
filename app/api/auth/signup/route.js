@@ -1,41 +1,35 @@
-import fs from 'fs';
-import path from 'path';
 import { NextResponse } from 'next/server';
-
-const usersFilePath = path.join(process.cwd(), 'data', 'users.json');
+import clientPromise from '../../../lib/mongodb';
 
 export async function POST(request) {
   try {
     const { name, email, password } = await request.json();
-    
-    // Ensure file exists
-    if (!fs.existsSync(usersFilePath)) {
-      fs.writeFileSync(usersFilePath, JSON.stringify([]));
-    }
-    
-    const fileContents = fs.readFileSync(usersFilePath, 'utf8');
-    const users = JSON.parse(fileContents);
-    
+
+    const client = await clientPromise;
+    const db = client.db('holymoly');
+    const users = db.collection('users');
+
     // Check if user already exists
-    if (users.find(u => u.email === email)) {
+    const existing = await users.findOne({ email });
+    if (existing) {
       return NextResponse.json({ error: 'User already exists' }, { status: 400 });
     }
-    
+
     const newUser = {
       id: Date.now().toString(),
       name,
       email,
-      password, // In a real app, hash this!
-      cart: []
+      password, // plain text for now — upgrade to bcrypt later
+      cart: [],
+      createdAt: new Date(),
     };
-    
-    users.push(newUser);
-    fs.writeFileSync(usersFilePath, JSON.stringify(users, null, 2));
-    
-    // Don't send password back
-    const { password: _, ...userWithoutPassword } = newUser;
+
+    await users.insertOne(newUser);
+
+    const { password: _, _id, ...userWithoutPassword } = newUser;
     return NextResponse.json(userWithoutPassword, { status: 201 });
   } catch (error) {
+    console.error('Signup error:', error);
     return NextResponse.json({ error: 'Failed to create user' }, { status: 500 });
   }
 }
