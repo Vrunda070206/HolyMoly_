@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-pink: #FFB6C1;
+  --color-pink-light: #FFC0CB;
+  --color-pink-dark: #FF69B4;
+  --color-blue: #89CFF0;
+  --color-blue-light: #ADD8E6;
+  --color-white: #FFFAFA;
+  --color-lavender: #E6E6FA;
+  --color-text: #4A4A4A;
+  --color-text-light: #7A7A7A;
+}
+
+body {
+  font-family: var(--font-poppins), sans-serif;
+  background-color: var(--color-white);
+  color: var(--color-text);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23FF69B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>') 12 12, auto;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-quicksand), sans-serif;
+  font-weight: 700;
+}
+
+.font-script {
+  font-family: var(--font-pacifico), cursive;
+}
+
+/* Background Pattern (Subtle crochet/grid) */
+.bg-pattern {
+  background-image: radial-gradient(var(--color-pink-light) 1px, transparent 1px),
+  radial-gradient(var(--color-blue-light) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
+
+/* Gradients */
+.bg-gradient-pastel {
+  background: linear-gradient(135deg, var(--color-pink-light) 0%, var(--color-lavender) 50%, var(--color-blue-light) 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-pink-dark) 0%, var(--color-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-card {
+  background: rgba(255, 250, 250, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 182, 193, 0.4);
+  box-shadow: 0 8px 32px rgba(255, 182, 193, 0.2);
+  border-radius: 24px;
+}
+
+/* Shadows */
+.soft-shadow {
+  box-shadow: 0 10px 25px rgba(255, 182, 193, 0.2);
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-white);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-pink-light);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-pink);
+}
+
+/* Selection */
+::selection {
+  background: var(--color-blue-light);
+  color: var(--color-text);
+}

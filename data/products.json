@@ -1,0 +1,128 @@
+[
+  {
+    "name": "Cherry Keychain",
+    "price": "99",
+    "description": "Cherry Blossom Crochet keychain🍒\n\nAdd a touch of cuteness to your everyday essentials with this handmade crochet keychain.",
+    "category": "Keychain",
+    "badge": "New",
+    "image": "/uploads/1779116208458-WhatsAppImage20260518at8.15.18PM.jpeg",
+    "id": 1779116210087
+  },
+  {
+    "name": "Lavander Cherry crochet keychain",
+    "price": "120",
+    "description": "Add a touch of cuteness to your everyday essentials with this handmade crochet keychain.",
+    "category": "Keychain",
+    "badge": "Bestseller",
+    "image": "/uploads/1779116281078-WhatsAppImage20260518at8.15.18PM1.jpeg",
+    "id": 1779116281159
+  },
+  {
+    "name": "Peacock Feather Crochet keychain",
+    "price": "120",
+    "description": "inspired by beauty of peacock feathers, this handmade crochet keychain brings a vibrant and artistic touch to your everyday accessories",
+    "category": "Keychain",
+    "badge": "Bestseller",
+    "image": "/uploads/1779116376657-WhatsAppImage20260518at8.15.21PM.jpeg",
+    "id": 1779116376801
+  },
+  {
+    "name": "Sunny Daisy Crochet headband",
+    "price": "200",
+    "description": "Bright, cheerful and handmad with love.",
+    "category": "Hair Accessories",
+    "badge": "New",
+    "image": "/uploads/1779116471515-WhatsAppImage20260518at8.15.18PM2.jpeg",
+    "id": 1779116471691
+  },
+  {
+    "name": "Snowfall Crochet Bandana",
+    "price": "250",
+    "description": "Elegant, minimal and effortlessly aesthetic",
+    "category": "Hair Accessories",
+    "badge": "Bestseller",
+    "image": "/uploads/1779116595932-Screenshot20260518203149.png",
+    "id": 1779116596120
+  },
+  {
+    "name": "Crochet rose keychain",
+    "price": "100",
+    "description": "Get it customized in any color",
+    "category": "Keychain",
+    "badge": "New",
+    "image": "/uploads/1779116678605-Screenshot20260518203202.png",
+    "id": 1779116678731
+  },
+  {
+    "name": "Luffy Hat ",
+    "price": "50",
+    "description": "One Piece crew assemble",
+    "category": "Keychain",
+    "badge": "Bestseller",
+    "image": "/uploads/1779116792357-WhatsAppImage20260518at8.15.19PM2.jpeg",
+    "id": 1779116792491
+  },
+  {
+    "name": "Crochet bouquet",
+    "price": "500",
+    "description": "When opened this can double up as a blanket (30cm)\nget your size customized",
+    "category": "Clothes",
+    "badge": "New",
+    "image": "/uploads/1779116869149-WhatsAppImage20260518at8.15.20PM.jpeg",
+    "id": 1779116869326
+  },
+  {
+    "name": "Sunflower crochet keychain",
+    "price": "100",
+    "description": "A bright and cheerful handmade sunflower.",
+    "category": "Keychain",
+    "badge": "Bestseller",
+    "image": "/uploads/1779116925171-WhatsAppImage20260518at8.15.20PM1.jpeg",
+    "id": 1779116925280
+  },
+  {
+    "name": "Deadpool Plushie",
+    "price": "500",
+    "description": "\"You may be wondering why the red suit. Well, that’s so bad guys can’t see me bleed.\"",
+    "category": "Plushies",
+    "badge": "New",
+    "image": "/uploads/1779117031597-WhatsAppImage20260518at8.15.20PM2.jpeg",
+    "id": 1779117031759
+  },
+  {
+    "name": "Cozy penguin Crochet plushie",
+    "price": "300",
+    "description": "A tiny adorable penguin.",
+    "category": "Plushies",
+    "badge": "Bestseller",
+    "image": "/uploads/1779117084359-WhatsAppImage20260518at8.15.20PM3.jpeg",
+    "id": 1779117084594
+  },
+  {
+    "name": "RCB Keychain",
+    "price": "130",
+    "description": "Get your own team customized",
+    "category": "Keychain",
+    "badge": "Bestseller",
+    "image": "/uploads/1779117203550-WhatsAppImage20260518at8.15.21PM1.jpeg",
+    "id": 1779117203724
+  },
+  {
+    "name": "Mr.Bean Doll",
+    "price": "150",
+    "description": "Get yourself a cozy friend.",
+    "category": "Plushies",
+    "badge": "Bestseller",
+    "image": "/uploads/1779117481779-WhatsAppImage20260518at8.46.31PM1.jpeg",
+    "id": 1779117481891
+  },
+  {
+    "name": "Sunflower sling bag",
+    "price": "500",
+    "description": "A sunflower inspired sling bag",
+    "category": "Bags",
+    "badge": "New",
+    "image": "/uploads/1779117520049-WhatsAppImage20260518at8.46.31PM.jpeg",
+    "id": 1779117520126
+  }
+]

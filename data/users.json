@@ -1,0 +1,36 @@
+[
+  {
+    "id": "1779105133727",
+    "name": "Vrunda",
+    "email": "m.vrunda2006@gmail.com",
+    "password": "12345",
+    "cart": [
+      {
+        "id": 1,
+        "name": "Strawberry Cow Plushie",
+        "price": "25.00",
+        "description": "A super soft and cuddly strawberry cow, handmade with love. Perfect for your room or as a gift!",
+        "image": "/uploads/cow.png",
+        "category": "Plushies",
+        "badge": "Bestseller"
+      }
+    ]
+  },
+  {
+    "id": "1779117253215",
+    "name": "Vru",
+    "email": "vrunda.manjunath.bhavya2006@gmail.com",
+    "password": "2207",
+    "cart": [
+      {
+        "name": "Peacock Feather Crochet keychain",
+        "price": "120",
+        "description": "inspired by beauty of peacock feathers, this handmade crochet keychain brings a vibrant and artistic touch to your everyday accessories",
+        "category": "Keychain",
+        "badge": "Bestseller",
+        "image": "/uploads/1779116376657-WhatsAppImage20260518at8.15.21PM.jpeg",
+        "id": 1779116376801
+      }
+    ]
+  }
+]
