@@ -321,7 +321,7 @@ export default function Home() {
           <div className="w-full md:w-2/3 text-center md:text-left">
             <h2 className="text-3xl font-bold text-gradient mb-4">Meet Vrunda M</h2>
             <p className="text-lg text-[var(--color-text-light)] mb-6 leading-relaxed">
-              "HolyMoly is a handmade crochet brand where every product is crafted with creativity, softness, and love. My goal is to bring the Pinterest aesthetic straight to your doorstep!"
+              HolyMoly is a handmade crochet brand where every product is crafted with creativity, softness, and love. My goal is to bring the Pinterest aesthetic straight to your doorstep!
             </p>
             <div className="flex gap-4 justify-center md:justify-start">
               <Star className="text-[var(--color-pink)]" fill="currentColor" />
